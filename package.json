@@ -1,0 +1,9 @@
+{
+  "name": "panel-tareas-reportes",
+  "version": "1.0.0",
+  "description": "App local para tareas, reportes y seguimiento de empleados",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

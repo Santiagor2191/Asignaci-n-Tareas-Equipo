@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de productividad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Public+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+
+  <main class="page-shell">
+    <section id="loginView" class="auth-layout">
+      <div class="auth-copy">
+        <p class="eyebrow">Centro de productividad</p>
+        <h1>Coordina tareas, envia reportes y da seguimiento real al equipo.</h1>
+        <p class="lead">
+          Esta version incluye acceso por roles, persistencia en servidor y salidas listas para correo o WhatsApp.
+        </p>
+
+        <div class="credential-panel">
+          <h2>Accesos demo</h2>
+          <div class="credential-grid">
+            <article>
+              <strong>Admin</strong>
+              <p>admin@empresa.com</p>
+              <small>admin123</small>
+            </article>
+            <article>
+              <strong>Lider</strong>
+              <p>lider@empresa.com</p>
+              <small>lider123</small>
+            </article>
+            <article>
+              <strong>Empleado</strong>
+              <p>laura@empresa.com</p>
+              <small>empleado123</small>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <p class="eyebrow">Iniciar sesion</p>
+        <h2>Entra al panel</h2>
+        <form id="loginForm" class="stack-form">
+          <label>
+            Email
+            <input type="email" id="loginEmail" placeholder="tu@empresa.com" required>
+          </label>
+          <label>
+            Contrasena
+            <input type="password" id="loginPassword" placeholder="********" required>
+          </label>
+          <button type="submit" class="primary-btn">Ingresar</button>
+        </form>
+        <p id="loginError" class="inline-feedback hidden"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="app-shell hidden">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Operacion diaria</p>
+          <h1>Panel de tareas y reportes</h1>
+          <p id="heroMessage" class="lead compact"></p>
+        </div>
+        <div class="identity-card">
+          <div>
+            <strong id="currentUserName"></strong>
+            <p id="currentUserMeta"></p>
+          </div>
+          <button id="logoutBtn" type="button" class="ghost-btn">Salir</button>
+        </div>
+      </header>
+
+      <div id="appFeedback" class="inline-feedback hidden"></div>
+
+      <section class="stats-grid">
+        <article class="stat-card tone-sun">
+          <span>Total tareas</span>
+          <strong id="statTotalTasks">0</strong>
+        </article>
+        <article class="stat-card tone-mint">
+          <span>En progreso</span>
+          <strong id="statInProgress">0</strong>
+        </article>
+        <article class="stat-card tone-coral">
+          <span>Completadas</span>
+          <strong id="statCompleted">0</strong>
+        </article>
+        <article class="stat-card tone-ink">
+          <span>Avance</span>
+          <strong id="statCompletionRate">0%</strong>
+        </article>
+      </section>
+
+      <section class="main-grid">
+        <article class="panel" id="teamSection">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Equipo</p>
+              <h2>Usuarios</h2>
+            </div>
+          </div>
+
+          <form id="userForm" class="stack-form hidden">
+            <div class="two-columns">
+              <label>
+                Nombre
+                <input type="text" id="userName" placeholder="Ej. Sofia Rojas">
+              </label>
+              <label>
+                Cargo
+                <input type="text" id="userTitle" placeholder="Ej. Ventas">
+              </label>
+            </div>
+            <div class="two-columns">
+              <label>
+                Email
+                <input type="email" id="userEmail" placeholder="Ej. sofia@empresa.com">
+              </label>
+              <label>
+                Telefono
+                <input type="text" id="userPhone" placeholder="Ej. 3005555555">
+              </label>
+            </div>
+            <div class="two-columns">
+              <label>
+                Contrasena inicial
+                <input type="text" id="userPassword" placeholder="Cambio123">
+              </label>
+              <label id="userRoleLabel" class="hidden">
+                Rol
+                <select id="userRole">
+                  <option value="empleado">Empleado</option>
+                  <option value="lider">Lider</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="primary-btn">Crear usuario</button>
+          </form>
+
+          <div id="userList" class="card-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Asignacion</p>
+              <h2>Tareas</h2>
+            </div>
+            <div class="filters">
+              <select id="taskFilterAssignee"></select>
+              <select id="taskFilterStatus">
+                <option value="Todos">Todos los estados</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="En progreso">En progreso</option>
+                <option value="Completada">Completada</option>
+              </select>
+            </div>
+          </div>
+
+          <form id="taskForm" class="stack-form hidden">
+            <label>
+              Titulo
+              <input type="text" id="taskTitle" placeholder="Ej. Confirmar pedidos del dia">
+            </label>
+            <label>
+              Descripcion
+              <textarea id="taskDescription" rows="3" placeholder="Objetivo, contexto y entregable"></textarea>
+            </label>
+            <div class="two-columns">
+              <label>
+                Responsable
+                <select id="taskAssignee"></select>
+              </label>
+              <label>
+                Prioridad
+                <select id="taskPriority">
+                  <option value="Alta">Alta</option>
+                  <option value="Media" selected>Media</option>
+                  <option value="Baja">Baja</option>
+                </select>
+              </label>
+            </div>
+            <div class="two-columns">
+              <label>
+                Fecha limite
+                <input type="date" id="taskDueDate">
+              </label>
+              <label>
+                Estado
+                <select id="taskStatus">
+                  <option value="Pendiente">Pendiente</option>
+                  <option value="En progreso">En progreso</option>
+                  <option value="Completada">Completada</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="primary-btn">Guardar tarea</button>
+          </form>
+
+          <div id="taskList" class="task-grid"></div>
+        </article>
+      </section>
+
+      <section class="main-grid lower-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Seguimiento</p>
+              <h2>Reportes</h2>
+            </div>
+          </div>
+
+          <form id="reportForm" class="stack-form hidden">
+            <div class="two-columns">
+              <label>
+                Empleado
+                <select id="reportUser"></select>
+              </label>
+              <label>
+                Periodo
+                <input type="text" id="reportPeriod" placeholder="Ej. Semana 12 / Marzo">
+              </label>
+            </div>
+            <label>
+              Comentarios
+              <textarea id="reportNotes" rows="3" placeholder="Logros, bloqueos y siguiente foco"></textarea>
+            </label>
+            <div class="inline-actions">
+              <button id="generateReportBtn" type="button" class="secondary-btn">Generar resumen</button>
+              <button type="submit" class="primary-btn">Guardar reporte</button>
+            </div>
+            <label>
+              Vista previa
+              <textarea id="reportPreview" rows="9" placeholder="Aqui aparece el texto listo para compartir"></textarea>
+            </label>
+          </form>
+
+          <div id="reportList" class="card-list"></div>
+        </article>
+
+        <article class="panel feature-panel">
+          <p class="eyebrow">Enfoque</p>
+          <h2 id="focusTitle">Pulso del equipo</h2>
+          <p id="focusBody" class="lead compact"></p>
+          <div class="insight-stack">
+            <article>
+              <span>Usuarios activos</span>
+              <strong id="focusUsers">0</strong>
+            </article>
+            <article>
+              <span>Reportes guardados</span>
+              <strong id="focusReports">0</strong>
+            </article>
+            <article>
+              <span>Tareas visibles</span>
+              <strong id="focusTasks">0</strong>
+            </article>
+          </div>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

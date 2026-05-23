@@ -1,0 +1,83 @@
+{
+  "users": [
+    {
+      "id": "b059c68d-24e8-4b89-94d9-e5af91422fb3",
+      "name": "Ana Torres",
+      "title": "Directora general",
+      "email": "admin@empresa.com",
+      "phone": "3001111111",
+      "role": "admin",
+      "active": true,
+      "passwordHash": "1fd5bd82226ac80cc7c73b8b21ba8f179f6662da98b3fa64e0738789e0edda0efe1c911ccf6270ebab09ad809cfe8098fb8774d38eba044624f11c0a20574e2b",
+      "passwordSalt": "483c3eeda96f7b8b95fb7db0d812585a"
+    },
+    {
+      "id": "2d658b20-e01f-4df3-aa5b-85ad735c90ac",
+      "name": "Carlos Ruiz",
+      "title": "Lider de operaciones",
+      "email": "lider@empresa.com",
+      "phone": "3002222222",
+      "role": "lider",
+      "active": true,
+      "passwordHash": "a75af8d8c799fd9dd37ae5e31ca8802288b11f309f2d0bb01118a3dbaaa4408011d8604a0ce7d8e880fc42cd6045f44b60ee5c00489874564dfaca18644ccaef",
+      "passwordSalt": "bd6331dd20947bd8510b652259f0ecd5"
+    },
+    {
+      "id": "aaeb3d4f-6b06-4f15-a69d-5650f9c7b5fc",
+      "name": "Laura Perez",
+      "title": "Ventas",
+      "email": "laura@empresa.com",
+      "phone": "3003333333",
+      "role": "empleado",
+      "active": true,
+      "passwordHash": "2e0594ffdeab50a73b90efec38c827773162a349710f006777a5ec705720d7d96eddff53dc5452f13f0a1173e56a9de6b834f6729877e38be027a5362ec41b2f",
+      "passwordSalt": "4992068dc8925617df9d5f32601a752e"
+    },
+    {
+      "id": "b7e6c00c-de4d-424c-9192-78d0b8266736",
+      "name": "Miguel Soto",
+      "title": "Operaciones",
+      "email": "miguel@empresa.com",
+      "phone": "3004444444",
+      "role": "empleado",
+      "active": true,
+      "passwordHash": "208f4ded01c670dbf73dff38ffdf9cea9afa3ce355a4ae39b8bf919989978ae45533377a7040b2cbd07272abb2f49e33a4bc99d686d250ae1c745583b8e50a24",
+      "passwordSalt": "f4856940663375b3d2814a0690074891"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "81022460-bd42-408b-b696-69b09a5ad87c",
+      "title": "Actualizar seguimiento de clientes",
+      "description": "Priorizar clientes con respuesta pendiente y registrar avances comerciales.",
+      "assigneeId": "aaeb3d4f-6b06-4f15-a69d-5650f9c7b5fc",
+      "priority": "Alta",
+      "dueDate": "2026-03-16",
+      "status": "En progreso",
+      "createdAt": "2026-03-14T22:00:23.029Z",
+      "createdBy": "2d658b20-e01f-4df3-aa5b-85ad735c90ac"
+    },
+    {
+      "id": "5b51ea1d-1846-4fb9-804e-808f2d60d8aa",
+      "title": "Revisar inventario semanal",
+      "description": "Confirmar variaciones y reportar faltantes criticos del cierre semanal.",
+      "assigneeId": "b7e6c00c-de4d-424c-9192-78d0b8266736",
+      "priority": "Media",
+      "dueDate": "2026-03-18",
+      "status": "En progreso",
+      "createdAt": "2026-03-14T22:00:23.029Z",
+      "createdBy": "2d658b20-e01f-4df3-aa5b-85ad735c90ac"
+    }
+  ],
+  "reports": [
+    {
+      "id": "cf116e67-7724-4521-a49e-04f64eb1fc35",
+      "userId": "aaeb3d4f-6b06-4f15-a69d-5650f9c7b5fc",
+      "period": "Semana actual",
+      "notes": "Buen ritmo comercial y seguimiento oportuno.",
+      "preview": "Hola Laura Perez,\n\nReporte de seguimiento: Semana actual.\n\nResumen de tareas:\n- Completadas: 0\n- En progreso: 1\n- Pendientes: 0\n\nPrioridades siguientes:\n- Actualizar seguimiento de clientes\n\nComentarios del lider:\nBuen ritmo comercial y seguimiento oportuno.\n\nGracias por el trabajo y seguimos atentos al avance.",
+      "createdAt": "2026-03-14T22:00:23.029Z",
+      "createdBy": "2d658b20-e01f-4df3-aa5b-85ad735c90ac"
+    }
+  ]
+}
